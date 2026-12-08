@@ -11,27 +11,23 @@ updates:
     # Include indirect/transitive dependencies.
     allow:
       - dependency-type: "all"
-    commit-message:
-      prefix: "chore(deps)"
-    labels:
-      - type/dependencies
-      - go
-
-  # pip updates run one PR at a time: concurrent bumps conflict on
-  # docs/requirements.txt.
-  - package-ecosystem: pip
-    directory: /docs
-    schedule:
-      interval: daily
-    open-pull-requests-limit: 1
-    # Include indirect/transitive dependencies.
-    allow:
-      - dependency-type: "all"
-    commit-message:
-      prefix: "chore(deps)"
-    labels:
-      - type/dependencies
-      - python
+    # The k8s.io modules must move together: bumping one alone breaks module
+    # resolution, which fails the whole update.
+    groups:
+      kubernetes:
+        patterns:
+          - "k8s.io/*"
+    # github.com/go-ini/ini moved to gopkg.in/ini.v1 (both paths are
+    # currently required); updating the old path needs source changes, so
+    # Dependabot cannot ever resolve it. Ignore its version updates until
+    # the import is migrated; security updates stay enabled (update-types
+    # scoping exempts them from the ignore).
+    ignore:
+      - dependency-name: "github.com/go-ini/ini"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
 
   - package-ecosystem: github-actions
     directory: /
