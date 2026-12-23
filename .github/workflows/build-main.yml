@@ -41,7 +41,7 @@ jobs:
           - image: ds-pipelines-argo-argoexec
             dockerfile: ./argo-argoexec/Dockerfile.ODH
     steps:
-      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Login to RH Registry
         uses: redhat-actions/podman-login@50c2d9a331bb67c8fdab99b86455fad05e2e3252
         with:
